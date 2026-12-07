@@ -274,8 +274,9 @@ export default function AgentHome() {
                         </tr>
                       )
                     })}
-                    {/* Coverage row per work shift */}
-                    {shifts.filter(s => !s.is_off && !s.closed_for_registration).map(s => (
+                    {/* Coverage row per work shift — only shifts that are actually needed this week */}
+                    {shifts.filter(s => !s.is_off && !s.closed_for_registration
+                        && [1,2,3,4,5,6,7].some(d => isNeeded(d, s.id))).map(s => (
                       <tr key={'cov'+s.id} className="border-t border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40">
                         <td className="p-2 px-4 sticky start-0 bg-slate-50/70 dark:bg-slate-800">
                           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 dark:text-slate-300">
