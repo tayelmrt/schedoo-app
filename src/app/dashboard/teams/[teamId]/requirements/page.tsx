@@ -24,7 +24,9 @@ export default function RequirementsPage({ params }: { params: { teamId: string 
 
   async function load() {
     const [{ data: sh }, { data: req }] = await Promise.all([
-      supabase.from('shifts').select('*').eq('team_id', params.teamId).order('sort_order'),
+      // Only active work shifts: skip leave types (is_off) and hidden/legacy shifts
+      supabase.from('shifts').select('*').eq('team_id', params.teamId)
+        .eq('is_off', false).eq('closed_for_registration', false).order('sort_order'),
       supabase.from('requirements').select('*').eq('team_id', params.teamId),
     ])
     const shiftsData = sh ?? []
